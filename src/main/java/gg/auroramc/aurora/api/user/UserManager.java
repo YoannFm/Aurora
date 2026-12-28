@@ -1,6 +1,7 @@
 package gg.auroramc.aurora.api.user;
 
 import gg.auroramc.aurora.Aurora;
+import gg.auroramc.aurora.api.dependency.DependencyManager;
 import gg.auroramc.aurora.api.message.Text;
 import gg.auroramc.aurora.api.user.storage.SaveReason;
 import gg.auroramc.aurora.api.user.storage.UserStorage;
@@ -51,7 +52,10 @@ public class UserManager implements Listener {
         edits = new Edits(state, offline);
         var events = new UserEvents(state);
         saving = new Saving(state, edits, events);
-        sessions = new Sessions(state, edits, offline, saving, events);
+        var profiles = Aurora.getLibConfig().getNovaprofil().getEnabled() && DependencyManager.hasDep("NovaProfil")
+                ? NovaProfiles.hook(state, events) : null;
+        sessions = new Sessions(state, edits, offline, saving, events, profiles);
+        registerUserDataHolder(UserProfilesHolder.class);
 
         Bukkit.getPluginManager().registerEvents(this, Aurora.getInstance());
         Bukkit.getOnlinePlayers().forEach(sessions::joinedEarly);

@@ -5,6 +5,7 @@ api-version: '26.2'
 authors: [ "erik_sz" ]
 folia-supported: true
 softdepend:
+  - NovaProfil
   - PlaceholderAPI
   - Vault
   - WorldGuard

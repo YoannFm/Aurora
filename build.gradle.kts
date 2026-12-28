@@ -130,6 +130,8 @@ dependencies {
     compileOnly(name = "CrackShot", group = "com.shampaggon.crackshot", version = "0.98.13")
 
     // 3rd party local
+    // https://github.com/YoannFm/NovaProfil/releases
+    compileOnly(name = "NovaProfil-1.1.0", group = "fr.novadev", version = "1.1.0")
     compileOnly(name = "CMI9.0.0.0API", group = "com.Zrips.CMI", version = "9.0.0.0")
     //compileOnly(name = "eco-6.73.1-all", group = "com.willfp", version = "6.73.1")
     compileOnly(name = "SCore-5.25.8.7", group = "com.ssomar.score", version = "5.25.8.7")
